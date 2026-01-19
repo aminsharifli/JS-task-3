@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+        .qutu {
+            display: flex;
+            gap: 6px;
+            margin-top: 15px;
+        }
+        .qutu span {
+            border: 3px solid red;
+            padding: 10px 14px;
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+    </head>
+    <body>
+        <input type="number" id="a" min="1" max="10">
+        <button onclick="bas()">Ok</button>
+        <span id="ntc"></span>
+        <br>
+        <br>
+        <br>
+        <input type="number" id="b" min="1" max="10">
+        <button onclick="hsb()">Ok</button>
+        <span id="cvb"></span>
+        <br>
+        <br>
+        <br>
+        <input type="number" id="e" min="1" max="10">
+        <input type="number" id="c" min="1" max="10">
+        <button onclick="yaz()">Ok</button>
+        <span id="bax"></span>
+        <br>
+        <br>
+        <br>
+        <input type="number" id="o">
+        <button onclick="yazi()">Ok</button>
+        <div class="qutu" id="box">
+            <span></span>
+        </div>
+
+        <script>
+            let a =document.getElementById('a')
+            let ntc =document.getElementById('ntc')
+
+            function bas(){
+                let req = a.value
+                for(let i = +a.value - 1 ; i >= 1 ; i-- ){
+                    req += ' , ' + i
+                }
+                ntc.innerHTML=req
+            }
+
+            let b = document.getElementById('b')
+            let cvb = document.getElementById('cvb')
+
+            function hsb(){
+                let son = '1'
+                let n = +b.value
+
+                for(let i = 1 + n ; i <= 100 ; i += n){
+                    son += ',' + i
+                }
+
+                cvb.innerHTML = son
+            }
+
+            let e =document.getElementById('e')
+            let c =document.getElementById('c')
+            let bax =document.getElementById('bax')
+
+            function yaz(){
+                let ful = '1'
+                let z = +e.value
+                let x = +c.value
+                for (let i = 1+x ; i <= z ; i += x ){
+                    ful += ' , ' + i
+                }
+
+                bax.innerHTML=ful
+            }
+
+            let o = document.getElementById('o')
+            let box = document.getElementById('box')
+
+            function yazi() {
+                kutu = ""
+                let n = +o.value
+
+                for(let i = n; i >= 1; i--){
+                    kutu += `<span>${i}</span>`
+                }
+                box.innerHTML= kutu
+            }
+        </script>
+    </body>
+</html>
